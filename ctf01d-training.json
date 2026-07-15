@@ -1,0 +1,59 @@
+{
+  "service_name": "2019-service-poke-bat",
+  "display_name": "Poke Bat",
+  "ctf_event": "Sibir CTF 2019",
+  "year": 2019,
+  "description": "Сетевой сервис битв покемонов на Apache Thrift с хранением созданных существ и комментариев в MySQL.",
+  "author": "Anton Sapunov",
+  "service_port": 3990,
+  "languages": [
+    "C++"
+  ],
+  "tech_stack": [
+    "C++",
+    "Apache Thrift",
+    "MySQL",
+    "libconfig",
+    "Docker"
+  ],
+  "dependencies": {
+    "runtime": [],
+    "development": [],
+    "system": [
+      "cmake",
+      "libboost-all-dev",
+      "libconfig++-dev",
+      "libevent-dev",
+      "libmysqlclient-dev",
+      "libssl-dev",
+      "mysql-client",
+      "thrift"
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "type": "SQL Injection",
+      "description": "Запросы к базе строятся конкатенацией строк в SavePokemon, GetPokByPrivateID, GetComment и GetPokemonToFight.",
+      "severity": "High"
+    },
+    {
+      "type": "Signature Forgery",
+      "description": "Поле salt не инициализируется в serverConfigHandler, поэтому подпись покемона можно пересчитать локально и подделать валидные характеристики.",
+      "severity": "High"
+    }
+  ],
+  "metadata": {
+    "difficulty": "Medium",
+    "category": "Misc",
+    "tags": [
+      "c++",
+      "thrift",
+      "mysql",
+      "docker",
+      "sql-injection",
+      "signature-forgery",
+      "game-service",
+      "binary-protocol"
+    ]
+  }
+}
